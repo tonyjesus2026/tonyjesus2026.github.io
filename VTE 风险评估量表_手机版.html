@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTE风险评估量表 (CAPRINI评分2013版)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 22px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .score-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 20px 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .item-list {
+            list-style: none;
+        }
+        
+        .item {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #3498db;
+            transition: background-color 0.3s;
+        }
+        
+        .item:hover {
+            background-color: #e9f5fe;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-weight: bold;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        .item-score {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .item-explanation {
+            font-size: 14px;
+            color: #666;
+            padding-left: 5px;
+            margin-top: 8px;
+            border-left: 2px solid #ddd;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .checkbox-container input {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .checkbox-container label {
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        .result-card {
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #bbdefb;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .total-score {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+        }
+        
+        .risk-level {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .recommendation {
+            background-color: #f1f8e9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #689f38;
+        }
+        
+        .special-note {
+            background-color: #fff3e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+            font-weight: bold;
+            color: #e65100;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .calculate-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 0 10px;
+        }
+        
+        .reset-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 0 10px;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #388e3c;
+        }
+        
+        .reset-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                padding: 10px 12px;
+            }
+            
+            .item-name {
+                font-size: 15px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            .calculate-btn, .reset-btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VTE风险评估量表 (CAPRINI评分2013版)</h1>
+        
+        <div class="score-section">
+            <div class="section-title">一、基础风险因素（各1分）</div>
+            <ul class="item-list" id="basic-factors">
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">年龄 41-60岁</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_1" value="1" onchange="updateScore()">
+                        <label for="item_1">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">计划进行小手术（<45分钟）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_2" value="1" onchange="updateScore()">
+                        <label for="item_2">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">手术时间还必须包括麻醉时间</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">过去一个月内做过一次重大手术（>45分钟）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_3" value="1" onchange="updateScore()">
+                        <label for="item_3">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">仅在过去一个月内做过大手术</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">可见静脉曲张</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_4" value="1" onchange="updateScore()">
+                        <label for="item_4">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">静脉明显隆起的患者得1分。该风险因素不适用于毛细血管扩张/网状静脉或有手术切除静脉曲张病史患者。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">炎症性肠病（IBD；例如，克罗恩病或溃疡性结肠炎）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_5" value="1" onchange="updateScore()">
+                        <label for="item_5">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">这一风险因素包括活动性和非活动性炎症性肠病，例如溃疡性结肠炎或局部回肠炎。这不包括肠易激综合征或憩室病</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">腿部肿胀（现状）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_6" value="1" onchange="updateScore()">
+                        <label for="item_6">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">腿部肿胀包括任何程度的凹陷性水肿、骨隆起的清晰度丧失、表面足静脉模糊或脱下袜子时腿部凹陷。该因素是指受影响的1条腿或2条腿</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">超重或肥胖（BMI超过25）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_7" value="1" onchange="updateScore()">
+                        <label for="item_7">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">这种体重水平与全髋关节置换术后出现症状性血栓形成的患者有关。体重指数大于25kg/m2和女性口服避孕药的组合使血栓形成风险增加了10倍</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">心脏病发作</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_8" value="1" onchange="updateScore()">
+                        <label for="item_8">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">这指的是过去一个月内发生的急性心肌梗死（MI）</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">充血性心力衰竭</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_9" value="1" onchange="updateScore()">
+                        <label for="item_9">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">该风险因素包括过去一个月内发作过的患者。 此外，目前正在接受CHF药物治疗的患者也包括在内，即使他们在过去一个月内没有急性发作。在确定患者是否符合此标准时，不应仅使用射血分数</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">严重感染（例如肺炎）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_10" value="1" onchange="updateScore()">
+                        <label for="item_10">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">“严重感染”是指需要住院和静脉注射抗生素治疗的患者。例如，如果患者患有蜂窝组织炎，需要静脉注射抗生素住院治疗，他们将因这一风险因素得1分。不包括不太严重且在门诊接受口服抗生素治疗的治疗。严重感染包括憩室炎、膀胱和肺部细菌感染以及败血症。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">肺部疾病（例如肺气肿或慢性阻塞性肺病COPD）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_11" value="1" onchange="updateScore()">
+                        <label for="item_11">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">除了肺气肿或慢性阻塞性肺病，这种危险因素还包括任何间质性肺病或肺功能检查异常的患者。这将包括但不限于任何患有结节病、肺纤维化、肺动脉高压和支气管扩张症的患者。出现多个符合肺部疾病标准的诊断的患者将每个诊断获得一分。例如，如果患者被诊断为结节病和慢性阻塞性肺病，他们将在本次风险评估中获得总共2分。就风险评估评分而言，哮喘不被视为“肺部疾病”。此外，与肥胖相关的限制性肺病患者将不包括在此标准中。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">卧床休息或活动受限（≤72小时）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_12" value="1" onchange="updateScore()">
+                        <label for="item_12">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">行动受限（卧床休息）是指任何无法连续行走超过9米的人。“活动受限”也适用于任何无法利用双腿肌肉行走的患者。例如，需要拐杖且不负重的患者即使可以行走9米，也会被视为行动受限。不包括利用小腿肌肉行走，使用拐杖或助行器仅用于保持稳定的患者</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">BMI超过40</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_13" value="1" onchange="updateScore()">
+                        <label for="item_13">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">过去一个月内吸烟</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_14" value="1" onchange="updateScore()">
+                        <label for="item_14">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">吸烟被定义为吸入任何燃烧物，包括烟草， 大麻，或电子烟</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">需要胰岛素的糖尿病</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_15" value="1" onchange="updateScore()">
+                        <label for="item_15">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">风险评估评分仅包含胰岛素产品。不 包括用于糖尿病治疗的其他口服或静脉用药物</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">化疗</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_16" value="1" onchange="updateScore()">
+                        <label for="item_16">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">用于任何疾病的化疗都包括在评分中。例如，接受甲氨蝶呤治疗类风湿性关节炎的患者，无论给予何种剂量，都会因这一风险因素而得一分。被诊断为原发性血小板增多症的服用羟基脲的患者在这里还会得到一分，除了因血液检测呈阳性的“个人史”而得到3分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">输血</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_17" value="1" onchange="updateScore()">
+                        <label for="item_17">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">一次或多次输血可加一分</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">手术时间超过2小时</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_18" value="1" onchange="updateScore()">
+                        <label for="item_18">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">实际手术时间超过2小时，包括麻醉时间。已经因全髋关节或膝关节置换得5分者，不必再加这一分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">目前使用避孕或激素替代疗法（HRT）</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_19" value="1" onchange="updateScore()">
+                        <label for="item_19">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">这包括任何类型的雌激素避孕药。这也包括雌激素样药物，包括雷洛昔芬、三苯氧胺、阿那曲唑和来曲唑。依西美坦尚未被证明会增加DVT的风险。最近的出版物表明，长期接受睾酮治疗的男性患深静脉血栓形成的风险没有增加；因此，睾酮被排除在外。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">怀孕或最近一个月内生了孩子</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_20" value="1" onchange="updateScore()">
+                        <label for="item_20">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">不明原因死胎病史，反复自发流产等</span>
+                        <span class="item-score">+1分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_21" value="1" onchange="updateScore()">
+                        <label for="item_21">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">复发流产与抗磷脂综合征、促凝血小板微颗粒和一些遗传性血栓形成倾向如因子V Leiden有关。有报道称，遗传和获得性易栓症与先兆子痫、宫内生长受限（IUGR）和胎盘早剥有关。然而，这种相关性在遗传性易栓症相关报道中结论并不一致。</div>
+                </li>
+
+            </ul>
+        </div>
+        
+        <div class="score-section">
+            <div class="section-title">二、高风险因素（评分>1分）</div>
+            <ul class="item-list" id="high-risk-factors">
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">61-74岁</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_22" value="2" onchange="updateScore()">
+                        <label for="item_22">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">当前或既往恶性肿瘤</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_23" value="2" onchange="updateScore()">
+                        <label for="item_23">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">无论癌症诊断是既往还是近期的，患者都将得2分。这是因为有癌症病史的患者总是有 隐匿性转移的风险，这会增加他们患血栓的风险。癌症的每一次发生都被单独考虑并相应地评分。例如，有乳腺癌病史的患者，最近被诊断为子宫癌，将得4分（每个癌症得2分）。就本文件而言，原位导管癌（DCIS）也将得2分，因为始终存在侵袭性癌症的可能性。骨髓增生异常综合征（MDS）只有在需要化疗的情况下才会得2分。患者还将得到额外的化疗积分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">计划进行超过45分钟的大手术</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_24" value="2" onchange="updateScore()">
+                        <label for="item_24">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">因全髋关节或膝关节置换手术得“5”分者不再加分。如果手术持续时间超过2小时，包括麻醉时间，则应增加一分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">近一个月内戴不可拆卸的石膏模具或支架</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_25" value="2" onchange="updateScore()">
+                        <label for="item_25">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">该风险因素的目的是发现腿部活动的任何限制，这些限制会干扰小腿肌肉的泵送动作，如腿部支架或石膏。使用拐杖且单腿承重的患者也将包括在内。如果患者利用小腿肌肉行走，仅使用助行器等辅助装置来保持稳定性，则不得分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">最近一个月内颈部或胸部血管置管</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_26" value="2" onchange="updateScore()">
+                        <label for="item_26">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">卧床72小时或更久</span>
+                        <span class="item-score">+2分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_27" value="2" onchange="updateScore()">
+                        <label for="item_27">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">“卧床”是一个不准确的术语，应该被称为行动不便。患者无法连续行走9米。这也适用于任何无法利用双腿肌肉行走的患者。例如，需要拐杖承重的患者，即使他们可以行走9米，也被认为行动受限。不适用于仅借助拐杖或助行器保持稳定，而利用小腿肌肉行走的患者。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">75岁及以上</span>
+                        <span class="item-score">+3分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_28" value="3" onchange="updateScore()">
+                        <label for="item_28">适用此项目</label>
+                    </div>
+                    
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">血栓病史</span>
+                        <span class="item-score">+3分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_29" value="3" onchange="updateScore()">
+                        <label for="item_29">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">动脉血栓不包括在评分中。由于反常栓子（如卵圆孔未闭）引起的脑血管意外得3分；然而，在这种情况下，DVT必须通过客观检测确定。DVT或PE的每一次发生都被记录为单独的事件进行评分。例如，2014年有DVT病史、2015年有PE病史的患者将获得6分的累积评分。然而，同时发生的PE和DVT事件将被记为3分。浅静脉血栓在此处也得3分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">血栓家族史</span>
+                        <span class="item-score">+3分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_30" value="3" onchange="updateScore()">
+                        <label for="item_30">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">家族史应包括一级亲属（兄弟姐妹、儿子/女儿、父母、祖父母）、二级亲属（母系兄弟姐妹、父系兄弟姐妹、侄女/侄子）和三级亲属（堂兄）。有较年轻时发生首次静脉血栓栓塞症（VTE）的男性亲属，会增加风险</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">血液检测呈阳性表明血液凝固风险增加</span>
+                        <span class="item-score">+3分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_31" value="3" onchange="updateScore()">
+                        <label for="item_31">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">每个遗传性易栓标志物得3分。如果家庭成员有一个经过确认的遗传性易栓标志物，除非确认患者没有这个遗传标志物，否则患者将得3分。
+遗传因素：因子V Leiden/活化蛋白C抵抗、抗凝血酶III缺乏、蛋白C&S缺乏、纤维蛋白原异常、20210A凝血酶原突变。获得性因素：狼疮抗凝物、抗磷脂抗体、骨髓增生性疾病（包括血小板增多症）、纤溶酶原和纤溶酶激活缺陷、肝素诱导的血小板减少症、高粘度综合征和高同型半胱氨酸血症。HIV感染是一种获得性易栓症。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">择期髋关节或膝关节置换手术</span>
+                        <span class="item-score">+5分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_32" value="5" onchange="updateScore()">
+                        <label for="item_32">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">每次手术加5分;因此，接受分期或双侧关节成形术的患者应得10分</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">髋骨、骨盆或腿部骨折</span>
+                        <span class="item-score">+5分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_33" value="5" onchange="updateScore()">
+                        <label for="item_33">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">需要手术修复的骨折将获得5分，并根据手术类型进行额外评分。
+接受开放性复位内固定术（ORIF）的患者“手术时间超过45分钟”得2分。需要半关节成形术的患者“择期髋关节置换手术”得5分。例如，接受ORIF治疗的踝关节骨折患者得7分，骨折得5分，手术修复得2分。如果使用石膏或支架，将额外增加2分。</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">严重创伤（例如，因跌倒或车祸导致多处骨折）</span>
+                        <span class="item-score">+5分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_34" value="5" onchange="updateScore()">
+                        <label for="item_34">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">现在或过去一个月内</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">导致瘫痪的脊髓损伤</span>
+                        <span class="item-score">+5分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_35" value="5" onchange="updateScore()">
+                        <label for="item_35">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">现在或过去一个月内</div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">中风</span>
+                        <span class="item-score">+5分</span>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="item_36" value="5" onchange="updateScore()">
+                        <label for="item_36">适用此项目</label>
+                    </div>
+                    <div class="item-explanation">现在或过去一个月内</div>
+                </li>
+
+            </ul>
+        </div>
+        
+        <div class="result-card">
+            <div class="result-title">评估结果</div>
+            <div class="total-score">
+                总评分: <span id="totalScore">0</span> 分
+            </div>
+            <div class="risk-level" id="riskLevel">
+                风险等级: 待评估
+            </div>
+            <div class="recommendation" id="recommendation">
+                预防建议: 请先完成评估
+            </div>
+            
+            <div class="button-container">
+                <button class="calculate-btn" onclick="calculateResult()">计算结果</button>
+                <button class="reset-btn" onclick="resetForm()">重置表单</button>
+            </div>
+        </div>
+        
+        <div class="special-note">
+            备注：总分2-4分时，建议完善易栓症相关检测（如蛋白C、蛋白S、抗凝血酶、狼疮抗凝物），若有结果阳性，则高度提示应用药物联合物理预防。
+        </div>
+        
+        <div class="score-section">
+            <div class="section-title">三、风险等级参考标准</div>
+            <ul class="item-list">
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">低风险</span>
+                        <span class="item-score">0-1分</span>
+                    </div>
+                    <div class="recommendation" style="margin-top: 10px; background-color: #e8f5e9;">
+                        基础预防：鼓励早期下床活动、踝泵运动、多饮水。通常无需药物或物理预防。
+                    </div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">中风险</span>
+                        <span class="item-score">2分</span>
+                    </div>
+                    <div class="recommendation" style="margin-top: 10px; background-color: #e8f5e9;">
+                        物理预防：推荐使用梯度压力弹力袜（GCS）或间歇充气加压装置（IPC）。若出血风险低，也可考虑药物预防。
+                    </div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">高风险</span>
+                        <span class="item-score">3-4分</span>
+                    </div>
+                    <div class="recommendation" style="margin-top: 10px; background-color: #e8f5e9;">
+                        药物预防：推荐使用低分子肝素（LMWH）或普通肝素。建议联合物理预防（如弹力袜或间歇充气加压装置）。
+                    </div>
+                </li>
+
+                <li class="item">
+                    <div class="item-header">
+                        <span class="item-name">超高风险</span>
+                        <span class="item-score">≥5分</span>
+                    </div>
+                    <div class="recommendation" style="margin-top: 10px; background-color: #e8f5e9;">
+                        强化药物预防：必须使用低分子肝素等抗凝药物，并联合物理预防。对于骨科大手术或肿瘤患者，建议延长预防时间至术后4-6周。
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        
+        // 更新当前分数
+        function updateScore() {
+            totalScore = 0;
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            
+            checkboxes.forEach(checkbox => {
+                totalScore += parseInt(checkbox.value);
+            });
+            
+            document.getElementById('totalScore').textContent = totalScore;
+        }
+        
+        // 计算完整结果
+        function calculateResult() {
+            updateScore();
+            
+            let riskLevel, recommendation, levelColor;
+            
+            if (totalScore >= 0 && totalScore <= 1) {
+                riskLevel = "低风险";
+                recommendation = "基础预防：鼓励早期下床活动、踝泵运动、多饮水。通常无需药物或物理预防。";
+                levelColor = "#4caf50"; // 绿色
+            } else if (totalScore === 2) {
+                riskLevel = "中风险";
+                recommendation = "物理预防：推荐使用梯度压力弹力袜（GCS）或间歇充气加压装置（IPC）。若出血风险低，也可考虑药物预防。";
+                levelColor = "#ffc107"; // 黄色
+            } else if (totalScore >= 3 && totalScore <= 4) {
+                riskLevel = "高风险";
+                recommendation = "药物预防：推荐使用低分子肝素（LMWH）或普通肝素。建议联合物理预防（如弹力袜或间歇充气加压装置）。";
+                levelColor = "#ff9800"; // 橙色
+            } else if (totalScore >= 5) {
+                riskLevel = "超高风险";
+                recommendation = "强化药物预防：必须使用低分子肝素等抗凝药物，并联合物理预防。对于骨科大手术或肿瘤患者，建议延长预防时间至术后4-6周。";
+                levelColor = "#f44336"; // 红色
+            } else {
+                riskLevel = "评估异常";
+                recommendation = "请检查选择的项目是否正确";
+                levelColor = "#9e9e9e"; // 灰色
+            }
+            
+            // 更新显示
+            const riskLevelElement = document.getElementById('riskLevel');
+            riskLevelElement.textContent = "风险等级: " + riskLevel;
+            riskLevelElement.style.backgroundColor = levelColor;
+            riskLevelElement.style.color = "white";
+            
+            document.getElementById('recommendation').innerHTML = "预防建议: " + recommendation;
+            
+            // 滚动到结果区域
+            document.querySelector('.result-card').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // 重置表单
+        function resetForm() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            totalScore = 0;
+            document.getElementById('totalScore').textContent = "0";
+            
+            const riskLevelElement = document.getElementById('riskLevel');
+            riskLevelElement.textContent = "风险等级: 待评估";
+            riskLevelElement.style.backgroundColor = "";
+            riskLevelElement.style.color = "#333";
+            
+            document.getElementById('recommendation').innerHTML = "预防建议: 请先完成评估";
+        }
+        
+        // 页面加载完成后初始化
+        window.onload = function() {
+            // 确保所有元素都已加载
+            console.log("VTE评分量表加载完成，可开始评估");
+        };
+    </script>
+</body>
+</html>
